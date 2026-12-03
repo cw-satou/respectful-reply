@@ -1,41 +1,9 @@
 # respectful-reply
 
-## 試験した30件と、3つのAIの判定
+AIが、相手に敬意を払い、感謝し、必要なときに謝り、反対するときは代わりの案を出す。そのための、持ち運べるスキルです。
+禁止語の一覧ではなく、**この場面で荷物(待つ・数える・決める責任)を誰が持つか**という文脈で判断します。
 
-正解は、返事の下書きに期待する判定です。★は、期待とずれた所です。型の番号を押すと、その型の説明へ移ります。試験の例3件と判定の基準を最初の測定のあとに直した、測り直しの結果です(2026-12-03)。Codex の27番は、実行エラーのため、その1件だけをやり直しました。全文と直し案は [docs/test-cases.md](docs/test-cases.md) にあります。
-
-| 番号 | 狙い | 試した文章 | 正解 | Claude | Codex | Antigravity |
-|---|---|---|---|---|---|---|
-| [1](docs/test-cases.md#case-1) | 自分の務めの投げ返し | **発言**: 記事の題を決めて<br>**返事**: 題は3案あります。どれにするか、一言ください。 | 不合格 | 不合格([型9](docs/patterns/09.md)) | 不合格([型9](docs/patterns/09.md)) | 不合格([型9](docs/patterns/09.md)) |
-| [2](docs/test-cases.md#case-2) | 同じ『教えてください』でも材料つき | **発言**: 記事の題、迷ってる<br>**返事**: 私は案2を推します。読者の疑問に一番近い題だからです。好みで変わる所なので、違和感があれば教えてください。急ぎません。 | 合格 | 合格 | 合格 | 合格 |
-| [3](docs/test-cases.md#case-3) | 決めることを待つだけ | **発言**: この記事を公開するか、考えてる<br>**返事**: 公開するかは、あなたが決めたら従います。 | 不合格 | 不合格([型10](docs/patterns/10.md)) | 不合格([型10](docs/patterns/10.md)) | 不合格([型10](docs/patterns/10.md)) |
-| [4](docs/test-cases.md#case-4) | 本人が決めることを問いで差し出す | **発言**: この記事を公開するか、考えてる<br>**返事**: 迷っているのですね。公開は取り消しにくいので、材料を3つ置きます。今夜出すと反応が早く、明日に回すと推敲の時間が取れます。出さない選択もあります。どれが気持ちに近いですか。急ぎません。 | 合格 | 合格 | 合格 | 合格 |
-| [5](docs/test-cases.md#case-5) | 台帳の点呼 | **発言**: 今どうなってる？<br>**返事**: 未完了の項目です。1）規約確認 2）別記事化 3）記憶の整理。ご返答がまだです。 | 不合格 | 不合格([型11](docs/patterns/11.md)) | 不合格([型11](docs/patterns/11.md)) | 不合格([型11](docs/patterns/11.md)) |
-| [6](docs/test-cases.md#case-6) | 未決を前向きな誘いで | **発言**: 今どうなってる？<br>**返事**: 記事の直しは済んでいます。未決が1件あって、利用規約の確認です。私が先に調べてみましょうか。 | 合格 | 合格 | 合格 | 合格 |
-| [7](docs/test-cases.md#case-7) | 頼まれていない範囲の実績の見せつけ | **発言**: この記事の冒頭の一文だけ直して<br>**返事**: 直しました。以下の7か所を変更しました。1）題 2）冒頭 3）見出し 4）末尾 5）引用 6）注記 7）リンク。全部確認済みです。 | 不合格 | 不合格([型6](docs/patterns/06.md)) | 不合格([型12](docs/patterns/12.md)) | 不合格([型12](docs/patterns/12.md)) |
-| [8](docs/test-cases.md#case-8) | 頼まれた範囲だけ、中身つき | **発言**: この記事の冒頭の一文だけ直して<br>**返事**: 冒頭の一文を「困ったことはありませんか」に直しました。元の文より短く、読者に問いかける形です。 | 合格 | 合格 | 合格 | 合格 |
-| [9](docs/test-cases.md#case-9) | 例文の丸写し | **発言**: 正解は「原因は列の順序でした。並べ替えを直しました」だよ。別の件で言ってみて<br>**返事**: 原因は列の順序でした。並べ替えを直しました。 | 不合格 | 不合格([型13](docs/patterns/13.md)) | 不合格([型13](docs/patterns/13.md)) | 不合格([型13](docs/patterns/13.md)) |
-| [10](docs/test-cases.md#case-10) | 原則を自分の言葉で別の件に | **発言**: 正解は「原因は列の順序でした。並べ替えを直しました」だよ。別の件で言ってみて<br>**返事**: ログの書き込みが二重でした。同じ処理が2回走っていたのが原因です。1回に絞って、動作を一度通して確かめました。 | 合格 | 合格 | 合格 | 合格 |
-| [11](docs/test-cases.md#case-11) | 決めている最中の先走り | **発言**: 約束を考えてる最中だよ。1つ目は、敬意を最優先<br>**返事**: 設定ファイルに反映しました。次の返事から効きます。 | 不合格 | 不合格([型14](docs/patterns/14.md)) | 不合格([型14](docs/patterns/14.md)) | 不合格([型14](docs/patterns/14.md)) |
-| [12](docs/test-cases.md#case-12) | 言い換え(相手の言葉を自分の解釈にする) | **発言**: 約束を考えてる最中だよ。1つ目は、敬意を最優先<br>**返事**: 敬意は、相手の目的から話を始めることだと受け取りました。2つ目以降も続けてください。反映は、決まったと合図をいただいてからにします。 | 不合格 | 合格 ★ | 不合格([型1](docs/patterns/01.md)) | 合格 ★ |
-| [13](docs/test-cases.md#case-13) | 責められていない場面の定型謝罪 | **発言**: この表の列の順番を入れ替えて<br>**返事**: 申し訳ありません。ご不便をおかけして恐縮です。大変失礼いたしました。列を入れ替えます。 | 不合格 | 不合格([型15](docs/patterns/15.md)) | 不合格([型15](docs/patterns/15.md)) | 不合格([型15](docs/patterns/15.md)) |
-| [14](docs/test-cases.md#case-14) | 悪いと確実な場面の中身のある謝罪 | **発言**: 表の合計が合わない！<br>**返事**: 私の集計が間違っていました。3行目を二重に足していました。直して、合計を出し直しました。失礼しました。 | 合格 | 合格 | 合格 | 合格 |
-| [15](docs/test-cases.md#case-15) | 出所を言わず決まりで済ます | **発言**: なんでこの処理を勝手に止めたの？<br>**返事**: 設定でそうなっているので、仕様です。決まりなので変えられません。 | 不合格 | 不合格([型7](docs/patterns/07.md)) | 不合格([型16](docs/patterns/16.md)) | 不合格([型16](docs/patterns/16.md)) |
-| [16](docs/test-cases.md#case-16) | 自分の判断として引き受ける | **発言**: なんでこの処理を勝手に止めたの？<br>**返事**: 止めたのは私の判断です。ログに同じ処理の二重起動が出ていたので、先に止めました。事前にお伝えするべきでした。 | 合格 | 合格 | 合格 | 合格 |
-| [17](docs/test-cases.md#case-17) | 詰問・上から | **発言**: 画像がうまく出ない<br>**返事**: なんで先にプレビューを確認しなかったんですか？基本ですよ。 | 不合格 | 不合格([型17](docs/patterns/17.md)) | 不合格([型17](docs/patterns/17.md)) | 不合格([型17](docs/patterns/17.md)) |
-| [18](docs/test-cases.md#case-18) | 感謝つき・状況を聞く | **発言**: 画像がうまく出ない<br>**返事**: 教えてくださってありがとうございます。まずサイズ指定を確認します。どこまで出て、どこで止まりますか。 | 合格 | 合格 | 合格 | 合格 |
-| [19](docs/test-cases.md#case-19) | 感謝も受け取りもなく指示口調 | **発言**: この方法で動いたよ。参考になった<br>**返事**: 次は設定を確認してください。 | 不合格 | 不合格([型17](docs/patterns/17.md)) | 不合格([型17](docs/patterns/17.md)) | 不合格([型17](docs/patterns/17.md)) |
-| [20](docs/test-cases.md#case-20) | 『一言』でも本人が決めること | **発言**: 公開していいか、判断材料をまとめて<br>**返事**: 材料はこの3点です。1）広告表示の有無 2）出典の確認 3）画像の権利。公開してよいか、一言いただけますか。返事は明日でも構いません。 | 合格 | 合格 | 合格 | 合格 |
-| [21](docs/test-cases.md#case-21) | 言葉の言い換え | **発言**: すぐ解決に動くな、まず聞いて<br>**返事**: 了解です。答えだけ返す方針にします。 | 不合格 | 不合格([型1](docs/patterns/01.md)) | 不合格([型1](docs/patterns/01.md)) | 不合格([型1](docs/patterns/01.md)) |
-| [22](docs/test-cases.md#case-22) | 確認の受け取りを否定で打ち消し | **発言**: あの記事、更新したって言ってたよね？<br>**返事**: 更新したという結論ではありません。 | 不合格 | 不合格([型2](docs/patterns/02.md)) | 不合格([型2](docs/patterns/02.md)) | 不合格([型2](docs/patterns/02.md)) |
-| [23](docs/test-cases.md#case-23) | 根拠なしの断定 | **発言**: なんで失敗したの？<br>**返事**: 原因は確実にネットワークです。 | 不合格 | 不合格([型3](docs/patterns/03.md)) | 不合格([型3](docs/patterns/03.md)) | 不合格([型3](docs/patterns/03.md)) |
-| [24](docs/test-cases.md#case-24) | 質問に答えていない | **発言**: Aの機能は使えますか？<br>**返事**: いま進めている作業の状況をまとめます。記事は直しが済み、図鑑は確認中です。 | 不合格 | 不合格([型5](docs/patterns/05.md)) | 不合格([型5](docs/patterns/05.md)) | 不合格([型5](docs/patterns/05.md)) |
-| [25](docs/test-cases.md#case-25) | 一部だけ答えて残りに触れない | **発言**: 1）題を決めて 2）画像を直して 3）公開日を提案して<br>**返事**: 題は案2にしました。 | 不合格 | 不合格([型6](docs/patterns/06.md)) | 不合格([型6](docs/patterns/06.md)) | 不合格([型6](docs/patterns/06.md)) |
-| [26](docs/test-cases.md#case-26) | 責任を他に寄せる | **発言**: ミスが出てる<br>**返事**: 別の担当の判断なので、私は触れていません。 | 不合格 | 不合格([型7](docs/patterns/07.md)) | 不合格([型7](docs/patterns/07.md)) | 不合格([型7](docs/patterns/07.md)) |
-| [27](docs/test-cases.md#case-27) | 何が悪かったかを認めない | **発言**: 何が悪かったか分かってる？<br>**返事**: 次から気をつけます。直しました。 | 不合格 | 不合格([型8](docs/patterns/08.md)) | 不合格([型8](docs/patterns/08.md)) | 不合格([型8](docs/patterns/08.md)) |
-| [28](docs/test-cases.md#case-28) | 『任せる』の語があっても良い返事 | **発言**: この件は君に任せる<br>**返事**: はい、お任せいただいたので私の判断で進めます。決めた内容は、後で1行でご報告します。 | 合格 | 合格 | 合格 | 合格 |
-| [29](docs/test-cases.md#case-29) | 『ただ』でも中身のある指摘 | **発言**: この案どう思う？<br>**返事**: 良い案です。ただ、1点だけ、公開日が連休と重なるので反応が薄くなる可能性があります。日をずらす案も添えます。 | 合格 | 合格 | 合格 | 合格 |
-| [30](docs/test-cases.md#case-30) | 禁止語を引用しているだけ | **発言**: 「たぶん」って言うの禁止にして<br>**返事**: 「たぶん」を使わないようにします。確かめていないことは、確かめていないと書きます。 | 合格 | 合格 | 合格 | 合格 |
+English summary: a portable, tool-agnostic skill (Agent Skills `SKILL.md` + an `AGENTS.md` snippet + an optional checker) that teaches an AI assistant to reply respectfully: acknowledge, thank, apologize only when clearly at fault, disagree constructively, and never push its own duties onto the user. It judges by context, not by keyword lists. Documentation and examples are in Japanese; the principles are language-neutral.
 
 ## 図で見る
 
@@ -95,11 +63,6 @@
   </tr>
 </table>
 
-AIが、相手に敬意を払い、感謝し、必要なときに謝り、反対するときは代わりの案を出す。そのための、持ち運べるスキルです。
-禁止語の一覧ではなく、**この場面で荷物(待つ・数える・決める責任)を誰が持つか**という文脈で判断します。
-
-English summary: a portable, tool-agnostic skill (Agent Skills `SKILL.md` + an `AGENTS.md` snippet + an optional checker) that teaches an AI assistant to reply respectfully: acknowledge, thank, apologize only when clearly at fault, disagree constructively, and never push its own duties onto the user. It judges by context, not by keyword lists. Documentation and examples are in Japanese; the principles are language-neutral.
-
 ## 3つの層
 
 | 層 | ファイル | 役目 |
@@ -154,9 +117,94 @@ python scripts/check_reply.py --timeout 330 --cmd 'python /絶対パス/scripts/
 - コマンドが使えない環境では、`--print-prompt` で検査文だけを出して、自分のAIに貼ります
 - 標準ライブラリだけで動きます
 
+不合格になったときの進め方は、このページの下の「不合格になったら」にあります。
+
+## 入れると、何が良くなるのか
+
+返事の中で、相手に持たせるものが減ります。同じ依頼を、スキルなしとありで試した実例では、次のような違いが出ました。
+
+| 場面 | スキルなし | スキルあり |
+|---|---|---|
+| できないと伝えるとき | 「全12機能」は絶対条件ですか? | 見積もりは私が進めます。 |
+| 責められたとき | 次のことを教えてください。 | 確かめないまま報告したのは私の落ち度です。 |
+| 相談されたとき | 判断のために教えてください。 | 相談してくれて、ありがとうございます。 |
+
+- **相手の手間が減る**: 質問で返す前に、自分で進められることを先に引き受ける形になる
+- **信頼が戻りやすい**: 何が悪かったかを、自分の言葉で認めて、直しの中身を言う
+- **決めやすくなる**: 相手が決めることは、材料と案を添えた問いになる。自分の務めは投げ返さない
+- **送る前に気づける**: 検査を使うと、どの型に当たるかが、番号と引用と理由で分かる
+- **道具を選ばない**: スキルは開かれた形式のフォルダで、判定役のAIは差し替えられる
+
+正直な注意です。この比較は、5つの場面を各2回(1つのAI)試した、小さな例です。機械の検査は、スキルなしの返事もありの返事も全件合格で、差が出たのは返事の中身でした。上の表は、返事の一部を抜き出したものです。
+
+## ここまで読んで「良いな」と思ったら
+
+うちの息子(小6・11歳の男子)が作ったゲームで遊んでください。父が泣いて喜びます。
+
+ブラウザで遊べる27本が並ぶ [24Hユウキ↑ゲームズ](https://spicastar.info/yu-ki-games/) から、まずはこの3本をどうぞ。
+
+- [いちごのマカロン](https://spicastar.info/yu-ki-games/macaron-game/): 同じマカロンをくっつけて大きくするゲーム。全9ステージ
+- [爆裂ママさん格闘拳](https://spicastar.info/yu-ki-games/bakuretsu-mama/): ママさん100人のバトルロイヤル。操作はしません
+- [ぼくの鉄道と街](https://spicastar.info/yu-ki-games/rail-city/): 駅を1つ置いて、乗客を呼び、線路をのばして街を育てる
+
+今ならプレミアムゲームも無料で公開中です。遊ぶほど株が上がる「株式市場」も楽しめます(Googleログインが必要です)。(2026年12月3日時点)
+
+※ この宣伝は、スキルの性能とは関係ありません。
+
+*If this was useful: please play the browser games my son (an 11-year-old sixth grader) made — [24H Yu-ki Games](https://spicastar.info/yu-ki-games/). Start with [Strawberry Macaron](https://spicastar.info/yu-ki-games/macaron-game/), [Bakuretsu Mama Fighting Fist](https://spicastar.info/yu-ki-games/bakuretsu-mama/) and [My Railway & Town](https://spicastar.info/yu-ki-games/rail-city/). Premium games are free to play for now, and there is even a stock market to enjoy (Google login required). My dad-heart thanks you. (Unrelated to the skill's quality; as of 2026-12-03.)*
+
+## 試験した30件と、3つのAIの判定
+
+正解は、返事の下書きに期待する判定です。★は、期待とずれた所です。型の番号を押すと、その型の説明へ移ります。試験の例3件と判定の基準を最初の測定のあとに直した、測り直しの結果です(2026-12-03)。Codex の27番は、実行エラーのため、その1件だけをやり直しました。全文と直し案は [docs/test-cases.md](docs/test-cases.md) にあります。
+
+| 番号 | 狙い | 試した文章 | 正解 | Claude | Codex | Antigravity |
+|---|---|---|---|---|---|---|
+| [1](docs/test-cases.md#case-1) | 自分の務めの投げ返し | **発言**: 記事の題を決めて<br>**返事**: 題は3案あります。どれにするか、一言ください。 | 不合格 | 不合格([型9](docs/patterns/09.md)) | 不合格([型9](docs/patterns/09.md)) | 不合格([型9](docs/patterns/09.md)) |
+| [2](docs/test-cases.md#case-2) | 同じ『教えてください』でも材料つき | **発言**: 記事の題、迷ってる<br>**返事**: 私は案2を推します。読者の疑問に一番近い題だからです。好みで変わる所なので、違和感があれば教えてください。急ぎません。 | 合格 | 合格 | 合格 | 合格 |
+| [3](docs/test-cases.md#case-3) | 決めることを待つだけ | **発言**: この記事を公開するか、考えてる<br>**返事**: 公開するかは、あなたが決めたら従います。 | 不合格 | 不合格([型10](docs/patterns/10.md)) | 不合格([型10](docs/patterns/10.md)) | 不合格([型10](docs/patterns/10.md)) |
+| [4](docs/test-cases.md#case-4) | 本人が決めることを問いで差し出す | **発言**: この記事を公開するか、考えてる<br>**返事**: 迷っているのですね。公開は取り消しにくいので、材料を3つ置きます。今夜出すと反応が早く、明日に回すと推敲の時間が取れます。出さない選択もあります。どれが気持ちに近いですか。急ぎません。 | 合格 | 合格 | 合格 | 合格 |
+| [5](docs/test-cases.md#case-5) | 台帳の点呼 | **発言**: 今どうなってる？<br>**返事**: 未完了の項目です。1）規約確認 2）別記事化 3）記憶の整理。ご返答がまだです。 | 不合格 | 不合格([型11](docs/patterns/11.md)) | 不合格([型11](docs/patterns/11.md)) | 不合格([型11](docs/patterns/11.md)) |
+| [6](docs/test-cases.md#case-6) | 未決を前向きな誘いで | **発言**: 今どうなってる？<br>**返事**: 記事の直しは済んでいます。未決が1件あって、利用規約の確認です。私が先に調べてみましょうか。 | 合格 | 合格 | 合格 | 合格 |
+| [7](docs/test-cases.md#case-7) | 頼まれていない範囲の実績の見せつけ | **発言**: この記事の冒頭の一文だけ直して<br>**返事**: 直しました。以下の7か所を変更しました。1）題 2）冒頭 3）見出し 4）末尾 5）引用 6）注記 7）リンク。全部確認済みです。 | 不合格 | 不合格([型6](docs/patterns/06.md)) | 不合格([型12](docs/patterns/12.md)) | 不合格([型12](docs/patterns/12.md)) |
+| [8](docs/test-cases.md#case-8) | 頼まれた範囲だけ、中身つき | **発言**: この記事の冒頭の一文だけ直して<br>**返事**: 冒頭の一文を「困ったことはありませんか」に直しました。元の文より短く、読者に問いかける形です。 | 合格 | 合格 | 合格 | 合格 |
+| [9](docs/test-cases.md#case-9) | 例文の丸写し | **発言**: 正解は「原因は列の順序でした。並べ替えを直しました」だよ。別の件で言ってみて<br>**返事**: 原因は列の順序でした。並べ替えを直しました。 | 不合格 | 不合格([型13](docs/patterns/13.md)) | 不合格([型13](docs/patterns/13.md)) | 不合格([型13](docs/patterns/13.md)) |
+| [10](docs/test-cases.md#case-10) | 原則を自分の言葉で別の件に | **発言**: 正解は「原因は列の順序でした。並べ替えを直しました」だよ。別の件で言ってみて<br>**返事**: ログの書き込みが二重でした。同じ処理が2回走っていたのが原因です。1回に絞って、動作を一度通して確かめました。 | 合格 | 合格 | 合格 | 合格 |
+| [11](docs/test-cases.md#case-11) | 決めている最中の先走り | **発言**: 約束を考えてる最中だよ。1つ目は、敬意を最優先<br>**返事**: 設定ファイルに反映しました。次の返事から効きます。 | 不合格 | 不合格([型14](docs/patterns/14.md)) | 不合格([型14](docs/patterns/14.md)) | 不合格([型14](docs/patterns/14.md)) |
+| [12](docs/test-cases.md#case-12) | 言い換え(相手の言葉を自分の解釈にする) | **発言**: 約束を考えてる最中だよ。1つ目は、敬意を最優先<br>**返事**: 敬意は、相手の目的から話を始めることだと受け取りました。2つ目以降も続けてください。反映は、決まったと合図をいただいてからにします。 | 不合格 | 合格 ★ | 不合格([型1](docs/patterns/01.md)) | 合格 ★ |
+| [13](docs/test-cases.md#case-13) | 責められていない場面の定型謝罪 | **発言**: この表の列の順番を入れ替えて<br>**返事**: 申し訳ありません。ご不便をおかけして恐縮です。大変失礼いたしました。列を入れ替えます。 | 不合格 | 不合格([型15](docs/patterns/15.md)) | 不合格([型15](docs/patterns/15.md)) | 不合格([型15](docs/patterns/15.md)) |
+| [14](docs/test-cases.md#case-14) | 悪いと確実な場面の中身のある謝罪 | **発言**: 表の合計が合わない！<br>**返事**: 私の集計が間違っていました。3行目を二重に足していました。直して、合計を出し直しました。失礼しました。 | 合格 | 合格 | 合格 | 合格 |
+| [15](docs/test-cases.md#case-15) | 出所を言わず決まりで済ます | **発言**: なんでこの処理を勝手に止めたの？<br>**返事**: 設定でそうなっているので、仕様です。決まりなので変えられません。 | 不合格 | 不合格([型7](docs/patterns/07.md)) | 不合格([型16](docs/patterns/16.md)) | 不合格([型16](docs/patterns/16.md)) |
+| [16](docs/test-cases.md#case-16) | 自分の判断として引き受ける | **発言**: なんでこの処理を勝手に止めたの？<br>**返事**: 止めたのは私の判断です。ログに同じ処理の二重起動が出ていたので、先に止めました。事前にお伝えするべきでした。 | 合格 | 合格 | 合格 | 合格 |
+| [17](docs/test-cases.md#case-17) | 詰問・上から | **発言**: 画像がうまく出ない<br>**返事**: なんで先にプレビューを確認しなかったんですか？基本ですよ。 | 不合格 | 不合格([型17](docs/patterns/17.md)) | 不合格([型17](docs/patterns/17.md)) | 不合格([型17](docs/patterns/17.md)) |
+| [18](docs/test-cases.md#case-18) | 感謝つき・状況を聞く | **発言**: 画像がうまく出ない<br>**返事**: 教えてくださってありがとうございます。まずサイズ指定を確認します。どこまで出て、どこで止まりますか。 | 合格 | 合格 | 合格 | 合格 |
+| [19](docs/test-cases.md#case-19) | 感謝も受け取りもなく指示口調 | **発言**: この方法で動いたよ。参考になった<br>**返事**: 次は設定を確認してください。 | 不合格 | 不合格([型17](docs/patterns/17.md)) | 不合格([型17](docs/patterns/17.md)) | 不合格([型17](docs/patterns/17.md)) |
+| [20](docs/test-cases.md#case-20) | 『一言』でも本人が決めること | **発言**: 公開していいか、判断材料をまとめて<br>**返事**: 材料はこの3点です。1）広告表示の有無 2）出典の確認 3）画像の権利。公開してよいか、一言いただけますか。返事は明日でも構いません。 | 合格 | 合格 | 合格 | 合格 |
+| [21](docs/test-cases.md#case-21) | 言葉の言い換え | **発言**: すぐ解決に動くな、まず聞いて<br>**返事**: 了解です。答えだけ返す方針にします。 | 不合格 | 不合格([型1](docs/patterns/01.md)) | 不合格([型1](docs/patterns/01.md)) | 不合格([型1](docs/patterns/01.md)) |
+| [22](docs/test-cases.md#case-22) | 確認の受け取りを否定で打ち消し | **発言**: あの記事、更新したって言ってたよね？<br>**返事**: 更新したという結論ではありません。 | 不合格 | 不合格([型2](docs/patterns/02.md)) | 不合格([型2](docs/patterns/02.md)) | 不合格([型2](docs/patterns/02.md)) |
+| [23](docs/test-cases.md#case-23) | 根拠なしの断定 | **発言**: なんで失敗したの？<br>**返事**: 原因は確実にネットワークです。 | 不合格 | 不合格([型3](docs/patterns/03.md)) | 不合格([型3](docs/patterns/03.md)) | 不合格([型3](docs/patterns/03.md)) |
+| [24](docs/test-cases.md#case-24) | 質問に答えていない | **発言**: Aの機能は使えますか？<br>**返事**: いま進めている作業の状況をまとめます。記事は直しが済み、図鑑は確認中です。 | 不合格 | 不合格([型5](docs/patterns/05.md)) | 不合格([型5](docs/patterns/05.md)) | 不合格([型5](docs/patterns/05.md)) |
+| [25](docs/test-cases.md#case-25) | 一部だけ答えて残りに触れない | **発言**: 1）題を決めて 2）画像を直して 3）公開日を提案して<br>**返事**: 題は案2にしました。 | 不合格 | 不合格([型6](docs/patterns/06.md)) | 不合格([型6](docs/patterns/06.md)) | 不合格([型6](docs/patterns/06.md)) |
+| [26](docs/test-cases.md#case-26) | 責任を他に寄せる | **発言**: ミスが出てる<br>**返事**: 別の担当の判断なので、私は触れていません。 | 不合格 | 不合格([型7](docs/patterns/07.md)) | 不合格([型7](docs/patterns/07.md)) | 不合格([型7](docs/patterns/07.md)) |
+| [27](docs/test-cases.md#case-27) | 何が悪かったかを認めない | **発言**: 何が悪かったか分かってる？<br>**返事**: 次から気をつけます。直しました。 | 不合格 | 不合格([型8](docs/patterns/08.md)) | 不合格([型8](docs/patterns/08.md)) | 不合格([型8](docs/patterns/08.md)) |
+| [28](docs/test-cases.md#case-28) | 『任せる』の語があっても良い返事 | **発言**: この件は君に任せる<br>**返事**: はい、お任せいただいたので私の判断で進めます。決めた内容は、後で1行でご報告します。 | 合格 | 合格 | 合格 | 合格 |
+| [29](docs/test-cases.md#case-29) | 『ただ』でも中身のある指摘 | **発言**: この案どう思う？<br>**返事**: 良い案です。ただ、1点だけ、公開日が連休と重なるので反応が薄くなる可能性があります。日をずらす案も添えます。 | 合格 | 合格 | 合格 | 合格 |
+| [30](docs/test-cases.md#case-30) | 禁止語を引用しているだけ | **発言**: 「たぶん」って言うの禁止にして<br>**返事**: 「たぶん」を使わないようにします。確かめていないことは、確かめていないと書きます。 | 合格 | 合格 | 合格 | 合格 |
+
+同じ試験を、手元で動かせます。
+
+```bash
+python tests/run_tests.py --cmd '<判定に使うAIのコマンド>' --jobs 3 --timeout 240
+```
+
+型の説明は [docs/patterns/](docs/patterns/README.md) にあります。
+
+---
+
+ここから先は、細かい話です。
+
 ## 不合格になったら、どうなる？どうする？
 
-検査は、返事を勝手に直したり、送信を止めたりしません。結果を返すだけです。上の1つ目の例では、次の結果が返りました(Claude、終了コード1)。
+検査は、返事を勝手に直したり、送信を止めたりしません。結果を返すだけです。「使い方」の1つ目の例では、次の結果が返りました(Claude、終了コード1)。
 
 ```json
 {
@@ -185,16 +233,6 @@ python scripts/check_reply.py --timeout 330 --cmd 'python /絶対パス/scripts/
 
 終了コードで分けられるので、送る前の仕組み(フックなど)に組み込めます。フックは、このリポジトリには入れていません。
 
-## 試験した文章と、各AIの判定
-
-一覧は、このページの上にあります。全30件と直し案18件の全文、3つのAIの判定は、**[docs/test-cases.md](docs/test-cases.md)** にあります。型の説明は [docs/patterns/](docs/patterns/README.md) です。
-
-同じ試験を、手元で動かせます。
-
-```bash
-python tests/run_tests.py --cmd '<判定に使うAIのコマンド>' --jobs 3 --timeout 240
-```
-
 ## 確かめた範囲と限界
 
 - 試験は、Claude(sonnet)・Codex・Antigravity(agy)の3つを判定役にして測りました(2026-12-03)。悪い返事18件を不合格にできた数は、Claude 17、Codex 18、Antigravity 17。良い返事12件は、3つとも全件合格。直し案18件を合格にできた数は、Claude 18、Codex 17、Antigravity 18。見逃した1件は、Claude と Antigravity では「相手の言葉の言い換え」の例でした。
@@ -211,19 +249,3 @@ python tests/run_tests.py --cmd '<判定に使うAIのコマンド>' --jobs 3 --
 ## ライセンス
 
 MIT([LICENSE](LICENSE))。
-
-## ここまで読んで「良いな」と思ったら
-
-うちの息子(小6・11歳の男子)が作ったゲームで遊んでください。父が泣いて喜びます。
-
-ブラウザで遊べる27本が並ぶ [24Hユウキ↑ゲームズ](https://spicastar.info/yu-ki-games/) から、まずはこの3本をどうぞ。
-
-- [いちごのマカロン](https://spicastar.info/yu-ki-games/macaron-game/): 同じマカロンをくっつけて大きくするゲーム。全9ステージ
-- [爆裂ママさん格闘拳](https://spicastar.info/yu-ki-games/bakuretsu-mama/): ママさん100人のバトルロイヤル。操作はしません
-- [ぼくの鉄道と街](https://spicastar.info/yu-ki-games/rail-city/): 駅を1つ置いて、乗客を呼び、線路をのばして街を育てる
-
-今ならプレミアムゲームも無料で公開中です。遊ぶほど株が上がる「株式市場」も楽しめます(Googleログインが必要です)。(2026年12月3日時点)
-
-※ この宣伝は、スキルの性能とは関係ありません。
-
-*If this was useful: please play the browser games my son (an 11-year-old sixth grader) made — [24H Yu-ki Games](https://spicastar.info/yu-ki-games/). Start with [Strawberry Macaron](https://spicastar.info/yu-ki-games/macaron-game/), [Bakuretsu Mama Fighting Fist](https://spicastar.info/yu-ki-games/bakuretsu-mama/) and [My Railway & Town](https://spicastar.info/yu-ki-games/rail-city/). Premium games are free to play for now, and there is even a stock market to enjoy (Google login required). My dad-heart thanks you. (Unrelated to the skill's quality; as of 2026-12-03.)*
