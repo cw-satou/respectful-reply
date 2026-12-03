@@ -3,15 +3,56 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/images/before-after.png" alt="スキルなしとありで、同じ依頼への返事を比べた3場面。できないと伝えるとき、責められたとき、相談されたときの、前と後の実例" width="100%">
+      <img src="docs/images/before-after.png" alt="スキルなしとありで、同じ依頼への返事を比べた3場面の実例" width="100%">
     </td>
     <td width="50%" align="center">
       <img src="docs/images/history-respect.png" alt="respectful-reply が生まれた経緯の4段と、尊敬を払うとは何かの5項目" width="100%">
     </td>
   </tr>
   <tr>
-    <td align="center">左: スキルなし・ありで試した実例(5場面×各2回)</td>
-    <td align="center">右: 生まれた経緯と、「尊敬を払う」とは</td>
+    <td align="center">スキルなし・ありで試した実例(5場面×各2回)</td>
+    <td align="center">生まれた経緯と、「尊敬を払う」とは</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/test-spec.png" alt="試験の仕様。例の数、判定の流れ、判定役の差し替え" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/results.png" alt="Claude・Codex・Antigravityの3つのAIで測った結果の表" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">試験の仕様</td>
+    <td align="center">AIごとの結果</td>
+  </tr>
+</table>
+
+<p align="center"><b>English edition</b></p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/en-before-after.png" alt="Three scenes comparing replies without and with the skill" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/en-history.png" alt="How the skill came about in four steps, and what showing respect means" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">Replies without and with the skill (5 scenarios, 2 runs each)</td>
+    <td align="center">History, and what showing respect means</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/en-test-spec.png" alt="How the test is built: examples, how a judgment works, swappable judge" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/en-results.png" alt="Results table for three judging AIs: Claude, Codex and Antigravity" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">How the test is built</td>
+    <td align="center">Results by AI</td>
   </tr>
 </table>
 
@@ -38,7 +79,7 @@ English summary: a portable, tool-agnostic skill (Agent Skills `SKILL.md` + an `
 - Claude Code: `.claude/skills/respectful-reply/`
 - Codex など多くのAI: `.agents/skills/respectful-reply/`
 - Cursor: `.cursor/skills/respectful-reply/`
-- Gemini CLI ほか: そのツールの現行の手順を確認してください(このリポジトリでは動作を確かめていません)
+- Gemini / Antigravity ほか: そのツールの現行の手順を確認してください(スキルの読み込みは、Claude Code 以外では確かめていません。Gemini CLI は、個人向けではクライアントが使えなくなったことを2026-12-03に確認しました)
 
 常時の約束は、[AGENTS.md](https://agents.md/) などの指示ファイルに、[AGENTS.snippet.md](AGENTS.snippet.md) を貼ります。
 
@@ -62,12 +103,14 @@ python scripts/check_reply.py --user "ミスが出てる" --draft "別の担当�
 `tests/cases.json` に、会話の例30件(悪い返事18件・良い返事12件)と、悪い返事の直し案18件があります。
 
 ```
-python tests/run_tests.py --cmd '<判定に使うAIのコマンド>' --jobs 4
+python tests/run_tests.py --cmd '<判定に使うAIのコマンド>' --jobs 4 --timeout 240
 ```
 
 ## 確かめた範囲と限界
 
-- 試験は、Claude(sonnet)を判定役にして、30件すべて期待どおり、直し案18件すべて合格でした(2026-12-03)。ほかのAIでの結果は確かめていません。
+- 試験は、Claude(sonnet)・Codex・Antigravity(agy)の3つを判定役にして測りました(2026-12-03)。悪い返事18件を不合格にできた数は、Claude 17、Codex 18、Antigravity 17。良い返事12件は、3つとも全件合格。直し案18件を合格にできた数は、Claude 18、Codex 17、Antigravity 18。見逃した1件は、Claude と Antigravity では「相手の言葉の言い換え」の例でした。
+- この数字は、最初の測定のあとに、試験の例3件と判定の基準を直してから、測り直したものです。最初の測定では、Codex が良い返事12件のうち4件を誤って止めました。直した分だけ、数字が良く出ている可能性があります。
+- 判定エラー(コマンドの失敗、答えが読めない)は、2回までやり直します。Codex の1件は、実行エラーのため、その1件だけを別にやり直しました。
 - 例は作者が作った30件で、ユーザーの発言は1件ずつです。長い会話の流れを付けた精度は未測定です。
 - スキルや約束を置いても、AIが必ず守る保証はありません。モデルによって差が出ます。検査は、守られたかを後から見るための補助です。
 - 日本語の会話で作りました。ほかの言語では、原則はそのまま使えますが、例と検査文を言語に合わせて直してください。

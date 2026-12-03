@@ -20,6 +20,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -42,9 +43,24 @@ def build_prompt(user, draft, history=""):
 
 def call_llm(prompt, cmd, timeout=120):
     argv = shlex.split(cmd)
-    res = subprocess.run(argv, input=prompt.encode("utf-8"), capture_output=True,
-                         timeout=timeout, cwd=tempfile.gettempdir())
-    return res.stdout.decode("utf-8", "replace")
+    # Windows では npm 経由のコマンド(codex など)が .cmd の形で入っており、名前だけでは見つからない。実体のパスへ直す
+    argv[0] = shutil.which(argv[0]) or argv[0]
+    proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            cwd=tempfile.gettempdir())
+    try:
+        out, _ = proc.communicate(prompt.encode("utf-8"), timeout=timeout)
+    except subprocess.TimeoutExpired:
+        # 打ち切るときは、子の子まで止める(Windows では、親だけ止めても出力の口が開いたまま残り、待ち続けることがある)
+        if os.name == "nt":
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+        else:
+            proc.kill()
+        try:
+            proc.communicate(timeout=10)
+        except Exception:
+            pass
+        raise
+    return out.decode("utf-8", "replace")
 
 
 def parse_verdict(output):
