@@ -1,0 +1,77 @@
+# respectful-reply
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/images/before-after.png" alt="スキルなしとありで、同じ依頼への返事を比べた3場面。できないと伝えるとき、責められたとき、相談されたときの、前と後の実例" width="100%">
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/images/history-respect.png" alt="respectful-reply が生まれた経緯の4段と、尊敬を払うとは何かの5項目" width="100%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">左: スキルなし・ありで試した実例(5場面×各2回)</td>
+    <td align="center">右: 生まれた経緯と、「尊敬を払う」とは</td>
+  </tr>
+</table>
+
+AIが、相手に敬意を払い、感謝し、必要なときに謝り、反対するときは代わりの案を出す。そのための、持ち運べるスキルです。
+禁止語の一覧ではなく、**この場面で荷物(待つ・数える・決める責任)を誰が持つか**という文脈で判断します。
+
+English summary: a portable, tool-agnostic skill (Agent Skills `SKILL.md` + an `AGENTS.md` snippet + an optional checker) that teaches an AI assistant to reply respectfully: acknowledge, thank, apologize only when clearly at fault, disagree constructively, and never push its own duties onto the user. It judges by context, not by keyword lists. Documentation and examples are in Japanese; the principles are language-neutral.
+
+## 3つの層
+
+| 層 | ファイル | 役目 |
+|---|---|---|
+| 常時の約束 | [AGENTS.snippet.md](AGENTS.snippet.md) | 毎回守らせたい数行。AGENTS.md / CLAUDE.md / GEMINI.md などに貼る |
+| 場面別のスキル | [skills/respectful-reply/](skills/respectful-reply/SKILL.md) | 返事を書く前と送る前に読む判断基準と、失敗の型17 |
+| 任意の検査 | [scripts/check_reply.py](scripts/check_reply.py) | 下書きを、ユーザーの発言と並べて、文脈で合否判定する |
+
+スキルは場面で呼ばれるため、「毎回必ず」守らせたいことは常時の層に置いてください。
+
+## 入れ方
+
+スキルの形式は、開かれた規格 [Agent Skills](https://agentskills.io/home)(SKILL.md を置いたフォルダ)です。
+`skills/respectful-reply/` フォルダを、使うAIが読む場所へ置きます。
+
+- Claude Code: `.claude/skills/respectful-reply/`
+- Codex など多くのAI: `.agents/skills/respectful-reply/`
+- Cursor: `.cursor/skills/respectful-reply/`
+- Gemini CLI ほか: そのツールの現行の手順を確認してください(このリポジトリでは動作を確かめていません)
+
+常時の約束は、[AGENTS.md](https://agents.md/) などの指示ファイルに、[AGENTS.snippet.md](AGENTS.snippet.md) を貼ります。
+
+## 検査の使い方(任意)
+
+判定に使うAIは、コマンドとして渡します。標準入力に検査文を渡し、標準出力から答えを読みます。
+
+```
+# 例(使うツールの現行の引数に合わせて調整してください)
+export RESPECTFUL_REPLY_LLM_CMD='claude -p --no-session-persistence --tools ""'
+python scripts/check_reply.py --user "ミスが出てる" --draft "別の担当の判断なので、私は触れていません。"
+```
+
+- 合格は終了コード0、不合格は1、判定できなかったときは2です。
+- 不合格のときは、該当した型の番号、原文からの引用、理由が出ます。引用が原文に無いときは、判定側の作り話として通します。
+- コマンドが使えない環境では、`--print-prompt` で検査文だけを出して、自分のAIに貼って使えます。
+- 標準ライブラリだけで動きます。
+
+## 試験
+
+`tests/cases.json` に、会話の例30件(悪い返事18件・良い返事12件)と、悪い返事の直し案18件があります。
+
+```
+python tests/run_tests.py --cmd '<判定に使うAIのコマンド>' --jobs 4
+```
+
+## 確かめた範囲と限界
+
+- 試験は、Claude(sonnet)を判定役にして、30件すべて期待どおり、直し案18件すべて合格でした(2026-12-03)。ほかのAIでの結果は確かめていません。
+- 例は作者が作った30件で、ユーザーの発言は1件ずつです。長い会話の流れを付けた精度は未測定です。
+- スキルや約束を置いても、AIが必ず守る保証はありません。モデルによって差が出ます。検査は、守られたかを後から見るための補助です。
+- 日本語の会話で作りました。ほかの言語では、原則はそのまま使えますが、例と検査文を言語に合わせて直してください。
+
+## ライセンス
+
+MIT([LICENSE](LICENSE))。
