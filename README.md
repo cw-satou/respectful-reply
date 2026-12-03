@@ -78,8 +78,16 @@ MIT([LICENSE](LICENSE))。
 
 ## ここまで読んで「良いな」と思ったら
 
-うちの息子が作ったゲームで遊んでください。ブラウザで遊べる27本が並ぶ [24Hユウキ↑ゲームズ](https://spicastar.info/yu-ki-games/) です(2026年12月3日時点)。父が泣いて喜びます。
+うちの息子が作ったゲームで遊んでください。父が泣いて喜びます。
+
+ブラウザで遊べる27本が並ぶ [24Hユウキ↑ゲームズ](https://spicastar.info/yu-ki-games/) から、まずはこの3本をどうぞ。
+
+- [いちごのマカロン](https://spicastar.info/yu-ki-games/macaron-game/): 同じマカロンをくっつけて大きくするゲーム。全9ステージ
+- [爆裂ママさん格闘拳](https://spicastar.info/yu-ki-games/bakuretsu-mama/): ママさん100人のバトルロイヤル。操作はしません
+- [ぼくの鉄道と街](https://spicastar.info/yu-ki-games/rail-city/): 駅を1つ置いて、乗客を呼び、線路をのばして街を育てる
+
+今ならプレミアムゲームも無料で公開中です。遊ぶほど株が上がる「株式市場」も楽しめます(Googleログインが必要です)。(2026年12月3日時点)
 
 ※ この宣伝は、スキルの性能とは関係ありません。
 
-*If this was useful: please play the browser games my son made — [24H Yu-ki Games](https://spicastar.info/yu-ki-games/). My dad-heart thanks you. (Unrelated to the skill's quality.)*
+*If this was useful: please play the browser games my son made — [24H Yu-ki Games](https://spicastar.info/yu-ki-games/). Start with [Strawberry Macaron](https://spicastar.info/yu-ki-games/macaron-game/), [Bakuretsu Mama Fighting Fist](https://spicastar.info/yu-ki-games/bakuretsu-mama/) and [My Railway & Town](https://spicastar.info/yu-ki-games/rail-city/). Premium games are free to play for now, and there is even a stock market to enjoy (Google login required). My dad-heart thanks you. (Unrelated to the skill's quality; as of 2026-12-03.)*
