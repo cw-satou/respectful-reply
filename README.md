@@ -75,3 +75,11 @@ python tests/run_tests.py --cmd '<判定に使うAIのコマンド>' --jobs 4
 ## ライセンス
 
 MIT([LICENSE](LICENSE))。
+
+## ここまで読んで「良いな」と思ったら
+
+うちの息子が作ったゲームで遊んでください。ブラウザで遊べる27本が並ぶ [24Hユウキ↑ゲームズ](https://spicastar.info/yu-ki-games/) です(2026年12月3日時点)。父が泣いて喜びます。
+
+※ この宣伝は、スキルの性能とは関係ありません。
+
+*If this was useful: please play the browser games my son made — [24H Yu-ki Games](https://spicastar.info/yu-ki-games/). My dad-heart thanks you. (Unrelated to the skill's quality.)*
