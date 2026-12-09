@@ -73,6 +73,10 @@ English summary: a portable, tool-agnostic skill (Agent Skills `SKILL.md` + an `
 
 スキルは場面で呼ばれるため、「毎回必ず」守らせたいことは常時の層に置いてください。
 
+スキルの資料には、返事の書き方のほかに、2つの規範も入っています。
+- [仕事の規範](skills/respectful-reply/references/work-norms.md): 道徳(第1層)と基本動作(第2層)の2層。謝る心・盛らない・自工程完結・問題も進捗も先に言う
+- [返事の作法](skills/respectful-reply/references/reply-manner.md): 受け止めが先、留保は後ろに1回だけ、相談は最後に1つ。書き換え例つき
+
 ## 入れ方
 
 スキルの形式は、開かれた規格 [Agent Skills](https://agentskills.io/home)(SKILL.md を置いたフォルダ)です。
