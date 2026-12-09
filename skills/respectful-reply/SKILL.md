@@ -37,3 +37,4 @@ license: MIT
 
 - [references/principles.md](references/principles.md): 荷物の原則と、敬意・感謝・謝罪・反対意見の考え方
 - [references/failure-patterns.md](references/failure-patterns.md): 失敗の型17と、直し方の例(悪い例・良い例・見分けの文脈)
+- [references/work-norms.md](references/work-norms.md): 仕事の規範(道徳12項目と基本動作9項目)。謝る心・盛らない・自工程完結・問題も進捗も先に言う、の土台
