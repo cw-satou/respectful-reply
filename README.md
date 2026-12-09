@@ -63,15 +63,15 @@ English summary: a portable, tool-agnostic skill (Agent Skills `SKILL.md` + an `
   </tr>
 </table>
 
-## 3つの層
+## 3つの部品
 
-| 層 | ファイル | 役目 |
+| 部品 | ファイル | 役目 |
 |---|---|---|
 | 常時の約束 | [AGENTS.snippet.md](AGENTS.snippet.md) | 毎回守らせたい数行。AGENTS.md / CLAUDE.md / GEMINI.md などに貼る |
 | 場面別のスキル | [skills/respectful-reply/](skills/respectful-reply/SKILL.md) | 返事を書く前と送る前に読む判断基準と、失敗の型17 |
 | 任意の検査 | [scripts/check_reply.py](scripts/check_reply.py) | 下書きを、ユーザーの発言と並べて、文脈で合否判定する |
 
-スキルは場面で呼ばれるため、「毎回必ず」守らせたいことは常時の層に置いてください。
+スキルは場面で呼ばれるため、「毎回必ず」守らせたいことは常時の約束に置いてください。
 
 スキルの資料には、返事の書き方のほかに、2つの規範も入っています。
 - [仕事の規範](skills/respectful-reply/references/work-norms.md): 道徳(第1層)と基本動作(第2層)の2層。謝る心・盛らない・自工程完結・問題も進捗も先に言う
